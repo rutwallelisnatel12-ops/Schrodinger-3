@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Schrödinger 3</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: rgba(0,0,0,0.4);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        section {
+            display: none;
+            padding: 30px;
+            animation: fade 0.5s;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            font-size: 14px;
+        }
+
+        button.quiz {
+            background: #ffcc00;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button.quiz:hover {
+            background: #ffd633;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Schrödinger 3 – Pembelajaran Fisika Kuantum
+</header>
+
+<nav>
+    <button onclick="show('home')">🏠 Beranda</button>
+    <button onclick="show('materi')">📘 Materi</button>
+    <button onclick="show('simulasi')">📊 Simulasi</button>
+    <button onclick="show('analisis')">🧪 Analisis</button>
+    <button onclick="show('kuis')">📝 Kuis</button>
+    <button onclick="show('tentang')">ℹ️ Tentang</button>
+</nav>
+
+<section id="home" class="active">
+    <div class="card">
+        <h2>Selamat Datang 👋</h2>
+        <p>
+            Aplikasi <b>Schrödinger 3</b> membantu memahami konsep
+            <b>mekanika kuantum</b> secara visual, interaktif, dan mudah dipahami.
+        </p>
+    </div>
+</section>
+
+<section id="materi">
+    <div class="card">
+        <h2>📘 Materi Persamaan Schrödinger</h2>
+        <p>
+            Persamaan Schrödinger 1 dimensi:
+        </p>
+        <p>
+            <b>iħ ∂Ψ/∂t = -(ħ²/2m) ∂²Ψ/∂x² + VΨ</b>
+        </p>
+        <p>
+            Persamaan ini digunakan untuk menentukan fungsi gelombang partikel kuantum.
+        </p>
+    </div>
+</section>
+
+<section id="simulasi">
+    <div class="card">
+        <h2>📊 Simulasi Sederhana</h2>
+        <p>
+            (Simulasi visual bisa dikembangkan ke grafik gelombang menggunakan Canvas atau Chart.js)
+        </p>
+        <p>
+            Contoh: partikel dalam kotak potensial tak hingga.
+        </p>
+    </div>
+</section>
+
+<section id="analisis">
+    <div class="card">
+        <h2>🧪 Analisis</h2>
+        <p>
+            Energi partikel dalam kotak:
+        </p>
+        <p>
+            <b>Eₙ = n²h² / 8mL²</b>
+        </p>
+        <p>
+            Energi bersifat terkuantisasi dan bergantung pada bilangan kuantum n.
+        </p>
+    </div>
+</section>
+
+<section id="kuis">
+    <div class="card">
+        <h2>📝 Kuis Singkat</h2>
+        <p>
+            Apakah energi partikel dalam kotak bersifat kontinu?
+        </p>
+        <button class="quiz" onclick="alert('Benar! Energi bersifat terkuantisasi')">
+            Tidak
+        </button>
+        <button class="quiz" onclick="alert('Coba lagi 🙂')">
+            Ya
+        </button>
+    </div>
+</section>
+
+<section id="tentang">
+    <div class="card">
+        <h2>ℹ️ Tentang Aplikasi</h2>
+        <p>
+            Aplikasi ini dibuat sebagai media pembelajaran fisika
+            untuk membantu memahami Persamaan Schrödinger.
+        </p>
+        <p>
+            Dibuat dengan ❤️ menggunakan HTML, CSS, dan JavaScript.
+        </p>
+    </div>
+</section>
+
+<footer>
+    Kelompok 5 _ Schrödinger 3 | Media Pembelajaran Fisika
+</footer>
+
+<footer>
+Cantika Maria W. Sederhana
+Ines Julwana Telaumbanua
+Rut Walle Lisna Telaumbanua
+</footer>
+<script>
+    function show(id) {
+        document.querySelectorAll('section').forEach(sec => {
+            sec.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
